@@ -10,15 +10,23 @@ export default function NavBar() {
   const [showDD, setShowDD] = useState(false);
   const ddRef = useRef(null);
 
-  const navItems = [
-    { name: 'Features', href: '#features' },
-    { name: 'Tokenomics', href: '#tokenomics' },
-    { name: 'Roadmap', href: '#roadmap' },
-    { name: 'Team', href: '#team' },
-    { name: 'FAQ', href: '#faq' },
-    { name: 'About Us', to: '/about-us' },
-    { name: 'Whitepaper', to: '/whitepaper' },
-  ];
+ const navItems = [
+  { name: 'Features', href: '#features' },
+  { name: 'Tokenomics', href: '#tokenomics' },
+  { name: 'Roadmap', href: '#roadmap' },
+  { name: 'Team', href: '#team' },
+  { name: 'FAQ', href: '#faq' },
+  {
+    name: 'About Us',
+    to: '/about-us',
+    dropdown: [
+      { name: 'Whitepaper', to: '/whitepaper' },
+      { name: 'Legal Policies', to: '/legalpolicies' },
+      { name: 'Partner', to: '/partner' },
+    ],
+  },
+];
+
 
   const shorten = (addr) => addr?.slice(0, 6) + '...' + addr?.slice(-4);
 
