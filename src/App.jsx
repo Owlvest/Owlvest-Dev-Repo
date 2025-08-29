@@ -33,6 +33,15 @@ export default function App() {
               <NewsTicker />
               <NavBar />
               <GlobalEnhancements />
+
+              {/* Chat with OwlVest Button */}
+              <button
+                className="fixed bottom-20 right-8 bg-blue-600 text-white px-4 py-2 rounded shadow-lg z-50"
+                onClick={() => window.open("http://127.0.0.1:5001/", "_blank")}
+              >
+                Chat with OwlVest
+              </button>
+
               <Hero />
               <SocialSidebar />
               <TokenForm />
@@ -50,7 +59,7 @@ export default function App() {
         />
         <Route path="/connect-wallet" element={<ConnectWalletPage />} />
         <Route path="/about-us" element={<AboutUsPage />} />
-        <Route path="/whitepaper" element={<WhitepaperPage />} /> {/* ✅ New route */}
+        <Route path="/whitepaper" element={<WhitepaperPage />} />
       </Routes>
     </Router>
   );
