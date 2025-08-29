@@ -61,8 +61,11 @@ export default function App() {
           }
         />
         <Route path="/connect-wallet" element={<ConnectWalletPage />} />
-        <Route path="/about-us" element={<AboutUsPage />} />
-        <Route path="/whitepaper" element={<WhitepaperPage />} />
+<Route path="/about-us" element={<AboutUsPage />} />
+<Route path="/whitepaper" element={<WhitepaperPage />} />
+<Route path="/legalpolicies" element={<LegalPolicies />} />
+<Route path="/partner" element={<Partner />} />
+
       </Routes>
     </Router>
   );
