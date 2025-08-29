@@ -8,11 +8,11 @@ export default function AboutUsPage() {
       <div className="pt-32 min-h-screen bg-gradient-to-br from-[#090E21] via-[#2A0E4D] to-[#18092C] text-white px-4 sm:px-8 py-12">
         <div className="max-w-6xl mx-auto">
           
-          {/* 🦉 About Owlvest */}
+          {/*  About Owlvest */}
           <section className="mb-12 text-center">
             <h1 className="text-4xl sm:text-5xl font-bold text-[#00F08F] mb-4">About Owlvest</h1>
             <p className="text-lg text-gray-300 max-w-3xl mx-auto">
-              Owlvest is building the future of Web3 investing — a “Tinder for Startup Investing”.
+              Owlvest is building the future of Web3 investing a “Tinder for Startup Investing”.
               We empower users to swipe through vetted startups and invest directly using our token: <span className="text-[#00F08F] font-medium">$OwlCoin</span>.
               Accessible, secure, and gamified investing at your fingertips.
             </p>
