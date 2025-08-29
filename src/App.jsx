@@ -21,6 +21,9 @@ import SocialSidebar from './components/SocialSidebar';
 import ConnectWalletPage from './pages/ConnectWalletPage';
 import AboutUsPage from './pages/AboutUsPage';
 import WhitepaperPage from './pages/WhitepaperPage'; // ✅ New import
+import LegalPolicies from './pages/LegalPolicies';
+import Partner from './pages/Partner';
+
 
 export default function App() {
   return (
