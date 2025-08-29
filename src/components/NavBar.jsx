@@ -7,27 +7,26 @@ export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
   const [account, setAccount] = useState(null);
   const [isConnecting, setIsConnecting] = useState(false);
-  const [showDD, setShowDD] = useState(false);
+  const [showDD, setShowDD] = useState(false); // wallet dropdown
+  const [openMenu, setOpenMenu] = useState(null); // nav dropdown (About Us)
   const ddRef = useRef(null);
 
-const navItems = [
-  { name: 'Features', href: '#features' },
-  { name: 'Tokenomics', href: '#tokenomics' },
-  { name: 'Roadmap', href: '#roadmap' },
-  { name: 'Team', href: '#team' },
-  { name: 'FAQ', href: '#faq' },
-  {
-    name: 'About Us',
-    to: '/about-us',
-    subItems: [
-      { name: 'Whitepaper', to: '/whitepaper' },
-      { name: 'Legal Policies', to: '/legalpolicies' },
-      { name: 'Partner', to: '/partner' },
-    ],
-  },
-];
-
-
+  const navItems = [
+    { name: 'Features', href: '#features' },
+    { name: 'Tokenomics', href: '#tokenomics' },
+    { name: 'Roadmap', href: '#roadmap' },
+    { name: 'Team', href: '#team' },
+    { name: 'FAQ', href: '#faq' },
+    {
+      name: 'About Us',
+      to: '/about-us',
+      subItems: [
+        { name: 'Whitepaper', to: '/whitepaper' },
+        { name: 'Legal Policies', to: '/legalpolicies' },
+        { name: 'Partner', to: '/partner' },
+      ],
+    },
+  ];
 
   const shorten = (addr) => addr?.slice(0, 6) + '...' + addr?.slice(-4);
 
@@ -50,48 +49,29 @@ const navItems = [
     }
   };
 
-/* ---------- Disconnect & full cleanup ---------- */
-const disconnectWallet = async () => {
-  try {
-    /** 1. MetaMask / provider *
-     * There’s no official “disconnect” RPC yet, but the best
-     * we can do is ask MetaMask to revoke the account
-     * permission (EIP‑2255).  MetaMask will show a popup.
-     * If the user confirms, `eth_accounts` will come back empty.
-     */
-    if (window?.ethereum && account) {
-      try {
-        await window.ethereum.request({
-          method: 'wallet_revokePermissions',
-          params: [{ eth_accounts: {} }],
-        });
-      } catch (_) {
-        /* silently ignore if wallet doesn’t support it */
+  const disconnectWallet = async () => {
+    try {
+      if (window?.ethereum && account) {
+        try {
+          await window.ethereum.request({
+            method: 'wallet_revokePermissions',
+            params: [{ eth_accounts: {} }],
+          });
+        } catch (_) {}
       }
-    }
-
-    /** 2. Clear all site storage we control */
-    localStorage.clear();      // ⇦ wipes every LS key, not just owlvest_connected
-    sessionStorage.clear();    // ⇦ clear session storage too
-
-    /** 3. Clear JS‑accessible cookies for this origin
-     *    (HttpOnly cookies can’t be touched by JS, by design)
-     */
-    document.cookie
-      .split(';')
-      .forEach((c) => {
+      localStorage.clear();
+      sessionStorage.clear();
+      document.cookie.split(';').forEach((c) => {
         const [key] = c.split('=');
         document.cookie = `${key.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
       });
 
-    /** 4. Reset React state & close dropdown */
-    setAccount(null);
-    setShowDD(false);
-  } catch (err) {
-    console.error('Failed to disconnect:', err);
-  }
-};
-
+      setAccount(null);
+      setShowDD(false);
+    } catch (err) {
+      console.error('Failed to disconnect:', err);
+    }
+  };
 
   const copyAddress = async () => {
     try {
@@ -152,26 +132,12 @@ const disconnectWallet = async () => {
       >
         {shorten(account)}
       </span>
-
-      {/* Copy button */}
-      <button
-        onClick={copyAddress}
-        className="text-gray-300 hover:text-white transition"
-        title="Copy address"
-      >
+      <button onClick={copyAddress} className="text-gray-300 hover:text-white transition">
         <ClipboardCopy size={18} className="cursor-pointer" />
       </button>
-
-      {/* Dropdown toggle */}
-      <button
-        onClick={() => setShowDD(!showDD)}
-        className="text-gray-300 hover:text-white transition"
-        title="Wallet options"
-      >
+      <button onClick={() => setShowDD(!showDD)} className="text-gray-300 hover:text-white transition">
         <ChevronDown size={18} className="cursor-pointer" />
       </button>
-
-      {/* Dropdown menu */}
       {showDD && (
         <div className="absolute right-0 mt-2 w-32 bg-[#1B0E3F] border border-[#2F1C55] rounded-lg shadow-lg z-50">
           <button
@@ -192,24 +158,41 @@ const disconnectWallet = async () => {
           <Link to="/">Owlvest</Link>
         </div>
 
+        {/* Desktop Menu */}
         <ul className="hidden md:flex space-x-6 text-sm font-medium">
-          {navItems.map((item, idx) =>
-            item.to ? (
-              <li key={idx}>
-                <Link to={item.to} className="hover:text-green-400">
+          {navItems.map((item, idx) => (
+            <li key={idx} className="relative group">
+              {item.to ? (
+                <Link to={item.to} className="hover:text-green-400 flex items-center">
                   {item.name}
+                  {item.subItems && <ChevronDown size={14} className="ml-1" />}
                 </Link>
-              </li>
-            ) : (
-              <li key={idx}>
+              ) : (
                 <a href={item.href} className="hover:text-green-400">
                   {item.name}
                 </a>
-              </li>
-            )
-          )}
+              )}
+
+              {/* Submenu */}
+              {item.subItems && (
+                <ul className="absolute left-0 mt-2 hidden group-hover:block bg-[#1B0E3F] text-white rounded-lg shadow-lg w-44">
+                  {item.subItems.map((sub, subIdx) => (
+                    <li key={subIdx}>
+                      <Link
+                        to={sub.to}
+                        className="block px-4 py-2 hover:bg-[#2F1C55]"
+                      >
+                        {sub.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
         </ul>
 
+        {/* Wallet */}
         <div className="hidden md:flex flex-col items-end ml-4 text-right">
           {account ? (
             <>
@@ -227,6 +210,7 @@ const disconnectWallet = async () => {
           )}
         </div>
 
+        {/* Mobile Toggle */}
         <div className="md:hidden">
           <button onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -237,28 +221,53 @@ const disconnectWallet = async () => {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden px-6 pb-4 bg-[#2A1842] space-y-3">
-          {navItems.map((item, idx) =>
-            item.to ? (
-              <Link
-                key={idx}
-                to={item.to}
-                className="block text-sm hover:text-green-400"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </Link>
-            ) : (
-              <a
-                key={idx}
-                href={item.href}
-                className="block text-sm hover:text-green-400"
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </a>
-            )
-          )}
+          {navItems.map((item, idx) => (
+            <div key={idx}>
+              {item.subItems ? (
+                <>
+                  <button
+                    className="flex justify-between w-full text-left text-sm hover:text-green-400"
+                    onClick={() => setOpenMenu(openMenu === idx ? null : idx)}
+                  >
+                    {item.name} <ChevronDown size={16} />
+                  </button>
+                  {openMenu === idx && (
+                    <ul className="ml-4 mt-2 space-y-2">
+                      {item.subItems.map((sub, subIdx) => (
+                        <li key={subIdx}>
+                          <Link
+                            to={sub.to}
+                            className="block text-sm hover:text-green-400"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {sub.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              ) : item.to ? (
+                <Link
+                  to={item.to}
+                  className="block text-sm hover:text-green-400"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              ) : (
+                <a
+                  href={item.href}
+                  className="block text-sm hover:text-green-400"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </a>
+              )}
+            </div>
+          ))}
 
+          {/* Wallet (Mobile) */}
           <div className="pt-4">
             {account ? (
               <div className="text-left space-y-1">
