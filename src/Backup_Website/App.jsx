@@ -21,6 +21,8 @@ import SocialSidebar from './components/SocialSidebar';
 import ConnectWalletPage from './pages/ConnectWalletPage';
 import AboutUsPage from './pages/AboutUsPage';
 import WhitepaperPage from './pages/WhitepaperPage'; // ✅ New import
+import LegalPolicies from './pages/LegalPolicies';
+import Partner from './pages/Partner';
 
 export default function App() {
   return (
@@ -48,9 +50,12 @@ export default function App() {
             </div>
           }
         />
-        <Route path="/connect-wallet" element={<ConnectWalletPage />} />
-        <Route path="/about-us" element={<AboutUsPage />} />
-        <Route path="/whitepaper" element={<WhitepaperPage />} /> {/* ✅ New route */}
+               <Route path="/connect-wallet" element={<ConnectWalletPage />} />
+<Route path="/about-us" element={<AboutUsPage />} />
+<Route path="/whitepaper" element={<WhitepaperPage />} />
+<Route path="/legalpolicies" element={<LegalPolicies />} />
+<Route path="/partner" element={<Partner />} />
+
       </Routes>
     </Router>
   );
