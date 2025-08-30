@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Menu, X, ChevronDown, ClipboardCopy } from "lucide-react";
-import { Link } from "react-router-dom";
-import { HashLink } from "react-router-hash-link";
-import { getAddress } from "ethers";
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, ChevronDown, ClipboardCopy } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { getAddress } from 'ethers';
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,39 +12,36 @@ export default function NavBar() {
   const ddRef = useRef(null);
 
   const navItems = [
-    { name: "Features", to: "/#features", type: "hash" },
-    { name: "Tokenomics", to: "/#tokenomics", type: "hash" },
-    { name: "Roadmap", to: "/#roadmap", type: "hash" },
-    { name: "Team", to: "/#team", type: "hash" },
-    { name: "FAQ", to: "/#faq", type: "hash" },
+    { name: 'Features', href: '#features' },
+    { name: 'Tokenomics', href: '#tokenomics' },
+    { name: 'Roadmap', href: '#roadmap' },
+    { name: 'Team', href: '#team' },
+    { name: 'FAQ', href: '#faq' },
     {
-      name: "About Us",
-      to: "/about-us",
-      type: "route",
+      name: 'About Us',
+      to: '/about-us',
       subItems: [
-        { name: "Whitepaper", to: "/whitepaper", type: "route" },
-        { name: "Legal Policies", to: "/legalpolicies", type: "route" },
-        { name: "Partner", to: "/partner", type: "route" },
+        { name: 'Whitepaper', to: '/whitepaper' },
+        { name: 'Legal Policies', to: '/legalpolicies' },
+        { name: 'Partner', to: '/partner' },
       ],
     },
   ];
 
-  const shorten = (addr) => addr?.slice(0, 6) + "..." + addr?.slice(-4);
+  const shorten = (addr) => addr?.slice(0, 6) + '...' + addr?.slice(-4);
 
   const connectWallet = async () => {
     if (!window?.ethereum) {
-      alert("MetaMask not detected.");
+      alert('MetaMask not detected.');
       return;
     }
 
     try {
       setIsConnecting(true);
-      const accounts = await window.ethereum.request({
-        method: "eth_requestAccounts",
-      });
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
       const addr = getAddress(accounts[0]);
       setAccount(addr);
-      localStorage.setItem("owlvest_connected", addr);
+      localStorage.setItem('owlvest_connected', addr);
     } catch (err) {
       console.error(err);
     } finally {
@@ -58,29 +54,29 @@ export default function NavBar() {
       if (window?.ethereum && account) {
         try {
           await window.ethereum.request({
-            method: "wallet_revokePermissions",
+            method: 'wallet_revokePermissions',
             params: [{ eth_accounts: {} }],
           });
         } catch (_) {}
       }
       localStorage.clear();
       sessionStorage.clear();
-      document.cookie.split(";").forEach((c) => {
-        const [key] = c.split("=");
+      document.cookie.split(';').forEach((c) => {
+        const [key] = c.split('=');
         document.cookie = `${key.trim()}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/`;
       });
 
       setAccount(null);
       setShowDD(false);
     } catch (err) {
-      console.error("Failed to disconnect:", err);
+      console.error('Failed to disconnect:', err);
     }
   };
 
   const copyAddress = async () => {
     try {
       await navigator.clipboard.writeText(account);
-      alert("Address copied!");
+      alert('Address copied!');
     } catch (e) {
       console.error(e);
     }
@@ -89,17 +85,15 @@ export default function NavBar() {
   useEffect(() => {
     const restore = async () => {
       if (!window?.ethereum) return;
-      const cached = localStorage.getItem("owlvest_connected");
-      const authorised = await window.ethereum.request({
-        method: "eth_accounts",
-      });
+      const cached = localStorage.getItem('owlvest_connected');
+      const authorised = await window.ethereum.request({ method: 'eth_accounts' });
 
       if (cached && authorised.includes(cached)) {
         setAccount(cached);
       } else if (authorised.length) {
         const addr = getAddress(authorised[0]);
         setAccount(addr);
-        localStorage.setItem("owlvest_connected", addr);
+        localStorage.setItem('owlvest_connected', addr);
       }
     };
     restore();
@@ -112,24 +106,22 @@ export default function NavBar() {
       if (accounts.length) {
         const addr = getAddress(accounts[0]);
         setAccount(addr);
-        localStorage.setItem("owlvest_connected", addr);
+        localStorage.setItem('owlvest_connected', addr);
       } else {
         disconnectWallet();
       }
     };
 
-    window.ethereum.on("accountsChanged", handleAccountsChanged);
-    return () =>
-      window.ethereum.removeListener("accountsChanged", handleAccountsChanged);
+    window.ethereum.on('accountsChanged', handleAccountsChanged);
+    return () => window.ethereum.removeListener('accountsChanged', handleAccountsChanged);
   }, []);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (ddRef.current && !ddRef.current.contains(e.target)) setShowDD(false);
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () =>
-      document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   const AddressBadge = () => (
@@ -140,16 +132,10 @@ export default function NavBar() {
       >
         {shorten(account)}
       </span>
-      <button
-        onClick={copyAddress}
-        className="text-gray-300 hover:text-white transition"
-      >
+      <button onClick={copyAddress} className="text-gray-300 hover:text-white transition">
         <ClipboardCopy size={18} className="cursor-pointer" />
       </button>
-      <button
-        onClick={() => setShowDD(!showDD)}
-        className="text-gray-300 hover:text-white transition"
-      >
+      <button onClick={() => setShowDD(!showDD)} className="text-gray-300 hover:text-white transition">
         <ChevronDown size={18} className="cursor-pointer" />
       </button>
       {showDD && (
@@ -176,22 +162,15 @@ export default function NavBar() {
         <ul className="hidden md:flex space-x-6 text-sm font-medium">
           {navItems.map((item, idx) => (
             <li key={idx} className="relative group">
-              {item.type === "hash" ? (
-                <HashLink
-                  smooth
-                  to={item.to}
-                  className="hover:text-green-400 flex items-center"
-                >
-                  {item.name}
-                </HashLink>
-              ) : (
-                <Link
-                  to={item.to}
-                  className="hover:text-green-400 flex items-center"
-                >
+              {item.to ? (
+                <Link to={item.to} className="hover:text-green-400 flex items-center">
                   {item.name}
                   {item.subItems && <ChevronDown size={14} className="ml-1" />}
                 </Link>
+              ) : (
+                <a href={item.href} className="hover:text-green-400">
+                  {item.name}
+                </a>
               )}
 
               {/* Submenu */}
@@ -217,9 +196,7 @@ export default function NavBar() {
         <div className="hidden md:flex flex-col items-end ml-4 text-right">
           {account ? (
             <>
-              <span className="text-xs text-gray-300 mb-1 -ml-4">
-                Connected Wallet:
-              </span>
+              <span className="text-xs text-gray-300 mb-1 -ml-4">Connected Wallet:</span>
               <AddressBadge />
             </>
           ) : (
@@ -228,7 +205,7 @@ export default function NavBar() {
               disabled={isConnecting}
               className="py-2 px-4 rounded-lg bg-[#00F08F] hover:bg-[#00e87e] text-black font-semibold transition disabled:opacity-50 shadow-lg"
             >
-              {isConnecting ? "Connecting…" : "Connect Wallet"}
+              {isConnecting ? 'Connecting…' : 'Connect Wallet'}
             </button>
           )}
         </div>
@@ -270,16 +247,7 @@ export default function NavBar() {
                     </ul>
                   )}
                 </>
-              ) : item.type === "hash" ? (
-                <HashLink
-                  smooth
-                  to={item.to}
-                  className="block text-sm hover:text-green-400"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.name}
-                </HashLink>
-              ) : (
+              ) : item.to ? (
                 <Link
                   to={item.to}
                   className="block text-sm hover:text-green-400"
@@ -287,6 +255,14 @@ export default function NavBar() {
                 >
                   {item.name}
                 </Link>
+              ) : (
+                <a
+                  href={item.href}
+                  className="block text-sm hover:text-green-400"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </a>
               )}
             </div>
           ))}
@@ -295,9 +271,7 @@ export default function NavBar() {
           <div className="pt-4">
             {account ? (
               <div className="text-left space-y-1">
-                <span className="text-xs text-gray-300 -ml-3">
-                  Connected Wallet:
-                </span>
+                <span className="text-xs text-gray-300 -ml-3">Connected Wallet:</span>
                 <AddressBadge />
               </div>
             ) : (
@@ -306,7 +280,7 @@ export default function NavBar() {
                 disabled={isConnecting}
                 className="w-full py-2 px-4 rounded-lg bg-[#00F08F] hover:bg-[#00e87e] text-black font-semibold transition disabled:opacity-50 shadow-lg"
               >
-                {isConnecting ? "Connecting…" : "Connect Wallet"}
+                {isConnecting ? 'Connecting…' : 'Connect Wallet'}
               </button>
             )}
           </div>
