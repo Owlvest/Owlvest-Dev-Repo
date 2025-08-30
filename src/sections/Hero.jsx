@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import Countdown from 'react-countdown';
-import { ConnectWallet } from '../components/WalletConnect';
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-
-
 
 const TOTAL_PRESALE = 1_000_000_000;
 
@@ -14,7 +10,6 @@ export default function Hero() {
 
   const [tokensSold, setTokensSold] = useState(650_000_000);
   const [contributors, setContributors] = useState(10000);
-  const progress = ((tokensSold / TOTAL_PRESALE) * 100).toFixed(0);
   const presaleEnd = new Date('2025-07-01T00:00:00Z');
 
   useEffect(() => {
@@ -32,42 +27,37 @@ export default function Hero() {
   return (
     <section
       ref={ref}
-      className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-[#120026] via-[#1A0038] to-[#2D0A51] text-center px-6 pt-8 pb-20 overflow-hidden"
+      className="flex flex-col justify-center items-center bg-gradient-to-br from-[#120026] via-[#1A0038] to-[#2D0A51] text-center px-6 py-12"
     >
-      {/* Hero Text */}
-      {/* Hero Top Section - Two Column Layout */}
-<section className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between px-6 py-20 gap-10 text-left">
-  {/* Left Column: Headline & Text */}
-  <div className="md:w-1/2">
-    <h1 className="text-4xl sm:text-5xl font-extrabold text-[#b39ddb] mb-4">
-      Owlvest: <span className="text-white">Swipe. Match. Invest.</span>
-    </h1>
-    <p className="text-lg sm:text-xl text-gray-300 mb-4">
-      Welcome to Owlvest, where we're revolutionizing startup investing!
-    </p>
-    <p className="text-md sm:text-lg text-gray-400">
-      We're building the <strong className="text-white">Tinder for Startup Investing</strong> – powered by <strong className="text-[#00F08F]">$OwlCoin</strong>.<br />
-      Discover how we make Web3 investing simple, accessible, and secure for everyone.
-    </p>
-  </div>
+      {/* Hero Content */}
+      <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+        
+        {/* Left Column */}
+        <div className="md:w-1/2 text-left">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#b39ddb] mb-3 leading-snug">
+            Owlvest: <span className="text-white">Swipe. Match. Invest.</span>
+          </h1>
+          <p className="text-base sm:text-lg text-gray-300 mb-3">
+            Welcome to Owlvest, where we're revolutionizing startup investing!
+          </p>
+          <p className="text-sm sm:text-md text-gray-400 leading-relaxed">
+            We're building the <strong className="text-white">Tinder for Startup Investing</strong> – powered by <strong className="text-[#00F08F]">$OwlCoin</strong>.<br />
+            Discover how we make Web3 investing simple, accessible, and secure for everyone.
+          </p>
+        </div>
 
-  {/* Right Column: App UI Image with Swipe + 3D Effect */}
-<div className="md:w-1/2 flex justify-center">
-  <motion.img
-  whileHover={{ scale: 1.05, rotateY: 6, rotateX: 2 }}
-  whileTap={{ scale: 0.97 }}
-  transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-  src="/app_ui/swipeImage.png"
-  alt="Swipe"
-  className="w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg xl:max-w-xl rounded-xl shadow-xl"
-/>
-
-
-</div>
-
-</section>
-
-
+        {/* Right Column */}
+        <div className="md:w-1/2 flex justify-center">
+          <motion.img
+            whileHover={{ scale: 1.05, rotateY: 6, rotateX: 2 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+            src="/app_ui/swipeImage.png"
+            alt="Swipe"
+            className="w-full max-w-sm md:max-w-md lg:max-w-lg rounded-xl shadow-xl"
+          />
+        </div>
+      </div>
 
       {/* Custom Styles */}
       <style>{`
