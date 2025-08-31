@@ -1,0 +1,42 @@
+/* Add this to your global CSS file or index.css */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Responsive design for chat modal */
+@media (max-width: 768px) {
+  .chat-modal {
+    margin: 1rem;
+    height: calc(100vh - 2rem);
+  }
+}
+
+/* Optional: Custom scrollbar for chat area */
+.chat-iframe::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-iframe::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.chat-iframe::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.chat-iframe::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
