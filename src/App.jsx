@@ -67,9 +67,9 @@ export default function App() {
                       </button>
                     </div>
                     
-                    {/* Chatbot iframe */}
+                    {/* Chatbot iframe - FIXED URL */}
                     <iframe
-                      src="https://owlvest-gamma.vercel.app/"
+                      src="https://owlvest-462e.vercel.app/"
                       className="flex-1 w-full border-0"
                       title="OwlVest Knowledge Assistant"
                       allow="microphone; camera"
