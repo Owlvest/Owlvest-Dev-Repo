@@ -69,7 +69,7 @@ export default function App() {
                     
                     {/* Chatbot iframe - FIXED URL */}
                     <iframe
-                      src="https://owlvest-main-website-b28i.vercel.app/"
+                      src="https://owlvest-chatbot.vercel.app/"
                       className="flex-1 w-full border-0"
                       title="OwlVest Knowledge Assistant"
                       allow="microphone; camera"
