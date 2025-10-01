@@ -15,6 +15,12 @@ const team = [
     bio: 'Leads product, engineering, and smart contract development.',
   },
   {
+    name: 'Bilal Aftab',
+    role: 'Co-Founder & COO',
+    image: '/team/efe51179-1575-4b2d-ba59-55231670c79f.jpeg',
+    bio: 'Leads product, engineering, and smart contract development.',
+  },
+  {
     name: 'Saith Asfand Yar',
     role: 'Strategic Advisor & Tech Lead',
     image: '/team/70aeb262-9104-4ee2-9c6b-c531f288bcb3.jpeg',
