@@ -1,0 +1,27 @@
+# Startup Scoring Engine - Module 2
+# Python 3.9+
+
+# Core ML
+xgboost==2.0.3
+scikit-learn==1.4.0
+numpy==1.26.3
+pandas==2.1.4
+
+# NLP
+transformers==4.36.2
+torch==2.1.2
+pdfplumber==0.10.3
+nltk==3.8.1
+
+# API
+flask==3.0.0
+flask-cors==4.0.0
+
+# Database
+psycopg2-binary==2.9.9
+sqlalchemy==2.0.25
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0
+joblib==1.3.2
